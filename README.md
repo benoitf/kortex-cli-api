@@ -25,6 +25,7 @@ Contains the OpenAPI specification for the local API server of the Kaiden applic
 
 - **`openapi.json`** - OpenAPI specification of the REST API exposed by the Kaiden application on 127.0.0.1
 - **`rust/`** - Rust type definitions for API clients
+- **`typescript/`** - TypeScript type definitions, the specification itself and schema validators
 
 ## License
 
