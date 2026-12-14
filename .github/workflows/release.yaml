@@ -50,7 +50,7 @@ jobs:
       - name: setup Go
         uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5 # v6.2.0
         with:
-          go-version-file: 'cli/go/go.mod'
+          go-version-file: 'workspace-configuration/go/go.mod'
 
       - name: setup Rust
         uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
@@ -71,12 +71,6 @@ jobs:
           git config --local user.name ${{ github.actor }}
           git config --local user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
 
-          # Generate the Go models for kdn
-          (cd cli/go && make gen)
-
-          # add generated file for kdn
-          git add cli/go/api.go
-
           # Generate the Go models for workspace configuration
           (cd workspace-configuration/go && make gen)
 
@@ -88,12 +82,6 @@ jobs:
 
           # add generated file for the local API server
           git add api-server/go/api.go
-
-          # Generate the Rust types for kdn
-          (cd cli/rust && make gen)
-
-          # add generated file for kdn
-          git add cli/rust/src/lib.rs
 
           # Generate the Rust types for workspace configuration
           (cd workspace-configuration/rust && make gen)
@@ -110,7 +98,7 @@ jobs:
           # commit the changes
           git commit -m "chore: 🥁 tagging ${{ steps.TAG_UTIL.outputs.githubTag }} 🥳"
 
-          for prefix in "" "cli/go/" "workspace-configuration/go/" "api-server/go/"
+          for prefix in "" "workspace-configuration/go/" "api-server/go/"
           do
             echo "Tagging with ${prefix}${NEW_GITHUB_TAG}"
             git tag ${prefix}${NEW_GITHUB_TAG}

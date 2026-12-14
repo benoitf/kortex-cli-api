@@ -16,7 +16,6 @@
 
 [workspace]
 members = [
-    "cli/rust",
     "workspace-configuration/rust",
     "api-server/rust",
 ]
