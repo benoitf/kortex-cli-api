@@ -95,6 +95,12 @@ jobs:
           # add generated file for workspace configuration
           git add workspace-configuration/rust/src/lib.rs
 
+          # Generate the Rust types for the local API server
+          (cd api-server/rust && make gen)
+
+          # add generated file for the local API server
+          git add api-server/rust/src/lib.rs
+
           # commit the changes
           git commit -m "chore: 🥁 tagging ${{ steps.TAG_UTIL.outputs.githubTag }} 🥳"
 

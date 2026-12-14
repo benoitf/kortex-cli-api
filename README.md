@@ -24,6 +24,7 @@ Contains the OpenAPI specification for Kaiden Workspace configuration and genera
 Contains the OpenAPI specification for the local API server of the Kaiden application.
 
 - **`openapi.json`** - OpenAPI specification of the REST API exposed by the Kaiden application on 127.0.0.1
+- **`rust/`** - Rust type definitions for API clients
 
 ## License
 
