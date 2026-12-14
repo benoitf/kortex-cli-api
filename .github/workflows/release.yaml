@@ -83,6 +83,12 @@ jobs:
           # add generated file for workspace configuration
           git add workspace-configuration/go/workspace.go
 
+          # Generate the Go models for the local API server
+          (cd api-server/go && make gen)
+
+          # add generated file for the local API server
+          git add api-server/go/api.go
+
           # Generate the Rust types for kdn
           (cd cli/rust && make gen)
 
@@ -104,7 +110,7 @@ jobs:
           # commit the changes
           git commit -m "chore: 🥁 tagging ${{ steps.TAG_UTIL.outputs.githubTag }} 🥳"
 
-          for prefix in "" "cli/go/" "workspace-configuration/go/"
+          for prefix in "" "cli/go/" "workspace-configuration/go/" "api-server/go/"
           do
             echo "Tagging with ${prefix}${NEW_GITHUB_TAG}"
             git tag ${prefix}${NEW_GITHUB_TAG}
