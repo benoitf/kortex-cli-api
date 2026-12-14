@@ -1,0 +1,37 @@
+{
+  "name": "@openkaiden/api-server-openapi-spec",
+  "version": "0.0.1-next",
+  "description": "OpenAPI spec, TypeScript types and validators of the Kaiden local API server",
+  "repository": "https://github.com/openkaiden/kdn-api",
+  "publishConfig": {
+    "provenance": true,
+    "access": "public"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist src/openapi.json src/openapi-schema.ts",
+    "generate": "cp ../openapi.json src/openapi.json && openapi-typescript ../openapi.json -o src/openapi-schema.ts",
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.10"
+  },
+  "packageManager": "pnpm@10.30.3+sha512.c961d1e0a2d8e354ecaa5166b822516668b7f44cb5bd95122d590dd81922f606f5473b6d23ec4a5be05e7fcd18e8488d47d978bbe981872f1145d06e9a740017"
+}
