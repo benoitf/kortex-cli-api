@@ -20,6 +20,11 @@ Contains the OpenAPI specification for Kaiden Workspace configuration and genera
 - **`go/`** - Go type definitions for the workspace configuration
 - **`typescript/`** - TypeScript type definitions for the workspace configuration
 
+### [`api-server/`](api-server/)
+Contains the OpenAPI specification for the local API server of the Kaiden application.
+
+- **`openapi.json`** - OpenAPI specification of the REST API exposed by the Kaiden application on 127.0.0.1
+
 ## License
 
 This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
